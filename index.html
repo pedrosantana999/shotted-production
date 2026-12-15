@@ -6,7 +6,7 @@
 <title>Shotted Production — Home</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#FFFFFF}
+html,body{overflow-x:clip}body{margin:0;background:#FFFFFF}
 a{color:#1463D6}a:hover{color:#0E1116}
 h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-0.02em}
 p{margin:0}
@@ -64,7 +64,7 @@ article:hover,figure:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgb
 nav a:not(.btn):hover{color:#1463D6!important}
 .flogo{display:block;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 14px 20px rgba(14,17,22,.25));transform:rotate(var(--r));animation:lfloat 5s ease-in-out infinite}
 @keyframes lfloat{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-12px) rotate(calc(var(--r) * -0.4))}}
-@media (max-width:760px){.flogo-wrap{width:86px!important}.hero-vids{gap:0!important;padding:24px 0 8px!important;margin:0 -12px}.hv{box-shadow:0 14px 30px rgba(14,17,22,.14)}.hv1{flex:1 1 0!important;margin-right:-26px;transform:translateY(-14px) rotate(-6deg)!important;z-index:1}.hv2{flex:1.35 1 0!important;z-index:2;background:#EAF1FC!important}.hv3{flex:1 1 0!important;margin-left:-26px;transform:translateY(-14px) rotate(6deg)!important;z-index:1}}
+@media (max-width:760px){[style*="sticky; top: 76px"]{position:static!important}.site-header{position:relative!important}.hdr-in{flex-wrap:nowrap!important;padding:10px 16px!important;gap:10px!important}.navhome{display:none}.logotxt{font-size:15px!important}.site-header .camlogo{width:40px!important;height:32px!important}.flogo-wrap{width:80px!important}.hero-vids{gap:0!important;padding:28px 0 8px!important;margin:0 -24px;flex-basis:auto!important;width:calc(100% + 48px)}.hv{box-shadow:0 14px 30px rgba(14,17,22,.14)}.hv1{flex:1 1 0!important;margin-right:-26px;transform:translateY(-14px) rotate(-6deg)!important;z-index:1}.hv2{flex:1.35 1 0!important;z-index:2;background:#EAF1FC!important}.hv3{flex:1 1 0!important;margin-left:-26px;transform:translateY(-14px) rotate(6deg)!important;z-index:1}}
 .phone{animation:bob 6s ease-in-out infinite}
 .ring{animation:spin 6s linear infinite}
 @keyframes spin{to{filter:hue-rotate(360deg)}}
@@ -131,13 +131,13 @@ nav a:not(.btn):hover{color:#1463D6!important}
 </head>
 <body>
 <div style="font-family: Inter, sans-serif; color: #0E1116; background: #FFFFFF; min-width: 0">
-<header style="position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #E3E6EE">
-<div style="max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<header class="site-header" style="position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #E3E6EE">
+<div class="hdr-in" style="max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0E1116">
 <span class="camlogo" aria-hidden="true"></span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">SHOTTED<span style="color: #1463D6"> PRODUCTION</span></span>
+<span class="logotxt" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; white-space: nowrap">SHOTTED<span style="color: #1463D6"> PRODUCTION</span></span>
 </a>
-<nav aria-label="Menu principale" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px"><a href="index.html" style="color: #0E1116; text-decoration: none; font-weight: 600; padding: 10px 0; border-bottom: 2px solid #1463D6">Home</a>
+<nav aria-label="Menu principale" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px"><a class="navhome" href="index.html" style="color: #0E1116; text-decoration: none; font-weight: 600; padding: 10px 0; border-bottom: 2px solid #1463D6">Home</a>
 <details class="menu"><summary style="color: #4B5160; font-weight: 400">Menu <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div class="mpanel"><a class="mitem" href="servizi.html" style="color: #4B5160"><span aria-hidden="true">🎬</span>Servizi</a><a class="mitem" href="index.html#lavori" style="color: #4B5160"><span aria-hidden="true">📸</span>I nostri lavori</a><a class="mitem" href="contatti.html" style="color: #4B5160"><span aria-hidden="true">✉️</span>Contatti</a></div></details>
 </nav></div></header>
 <section style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
