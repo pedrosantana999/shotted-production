@@ -71,7 +71,7 @@ nav a:not(.btn):hover{color:#1463D6!important}
 .follow{background:linear-gradient(100deg,#1463D6,#7A3FD0 50%,#D41F52);position:relative;overflow:hidden}
 .toast{position:absolute;z-index:4;display:flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #E3E6EE;border-radius:16px;padding:8px 14px 8px 8px;font-size:13px;color:#0E1116;box-shadow:0 12px 30px rgba(14,17,22,.14);white-space:nowrap;animation:toast 12s ease-in-out infinite;opacity:0}
 @keyframes toast{0%{opacity:0;transform:translateY(14px) scale(.9)}3%,17%{opacity:1;transform:translateY(0) scale(1)}22%,100%{opacity:0;transform:translateY(-14px) scale(.95)}}
-@media (max-width:760px){.toast{display:none}}
+@media (max-width:760px){.toast{display:none}.phone{width:230px!important}.wink{width:52px!important;height:52px!important;margin:0 0 0 4px!important}}
 .sbubble{border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,0) 15%),radial-gradient(circle at 50% 50%,rgba(255,255,255,.78) 50%,rgba(37,244,238,.35) 66%,rgba(254,44,85,.32) 80%,rgba(20,99,214,.42) 94%,rgba(20,99,214,.2) 100%);box-shadow:inset -6px -8px 14px rgba(20,99,214,.18),inset 6px 6px 12px rgba(255,255,255,.75),0 8px 22px rgba(20,99,214,.18);backdrop-filter:blur(2px)}
 .sbubble b{font-weight:700;font-family:Inter,sans-serif}
 .rise{position:absolute;bottom:-40px;z-index:3;pointer-events:none;animation:rise 7s ease-in-out infinite}
@@ -125,7 +125,7 @@ nav a:not(.btn):hover{color:#1463D6!important}
 @media (max-width:1180px){.traveler{display:none}}
 @keyframes march{to{stroke-dashoffset:-24}}
 @keyframes nodepulse{0%,100%{box-shadow:0 0 0 0 rgba(254,44,85,0)}10%{box-shadow:0 0 0 14px rgba(254,44,85,.18)}25%{box-shadow:0 0 0 0 rgba(254,44,85,0)}}
-@media (max-width:760px){.snake-svg{display:none}.snake-grid{grid-template-columns:1fr!important}.snake-col{padding-top:0!important}}
+@media (max-width:760px){.snake-grid{grid-template-columns:1fr!important;row-gap:28px!important}.snake-col{padding-top:0!important;display:grid!important;grid-template-columns:84px 1fr;column-gap:16px;text-align:left!important;align-items:start!important;padding-left:0!important;padding-right:0!important}.snake-col>.bwrap{grid-row:span 2;width:84px!important;height:84px!important;margin-top:0!important}.snake-col .seq{width:64px;height:64px}.snake-col>h3{font-size:20px!important;margin-top:6px}}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style>
 </head>
@@ -211,16 +211,16 @@ nav a:not(.btn):hover{color:#1463D6!important}
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px"><span style="align-self: flex-start; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #1463D6">Il metodo</span><h2 style="font-size: clamp(34px, 4.2vw, 56px); line-height: 1.04">Come lavoriamo, <span class="shine-text">in quattro passi.</span></h2></div>
 </div>
 <div id="snake" style="position: relative">
-<svg class="snake-svg" viewBox="0 0 1216 200" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 200px; overflow: visible">
+<svg class="snake-svg" viewBox="0 0 1216 200" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 200px; overflow: visible">
 <defs><linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="152" y1="0" x2="1064" y2="0"><stop offset="0" stop-color="#1463D6"></stop><stop offset=".5" stop-color="#7B3FE4"></stop><stop offset="1" stop-color="#FE2C55"></stop></linearGradient></defs>
-<path d="M152 42 C 304 42, 304 162, 456 162 S 608 42, 760 42 S 912 162, 1064 162" stroke="#FFFFFF" stroke-width="22" fill="none" stroke-linecap="round"></path>
-<path d="M152 42 C 304 42, 304 162, 456 162 S 608 42, 760 42 S 912 162, 1064 162" stroke="#E3E6EE" stroke-width="16" fill="none" stroke-linecap="round"></path>
-<path class="fillpath" d="M152 42 C 304 42, 304 162, 456 162 S 608 42, 760 42 S 912 162, 1064 162" stroke="url(#sg)" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="2000 2000" stroke-dashoffset="2000" style="filter: drop-shadow(0 0 6px rgba(254,44,85,.45))"></path>
-<path d="M152 42 C 304 42, 304 162, 456 162 S 608 42, 760 42 S 912 162, 1064 162" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3" fill="none" stroke-dasharray="10 14" style="animation: march 1s linear infinite"></path>
+<path class="wpath" d="M152 42 C 304 42, 304 162, 456 162 S 608 42, 760 42 S 912 162, 1064 162" stroke="#FFFFFF" stroke-width="22" fill="none" stroke-linecap="round"></path>
+<path class="wpath" d="M152 42 C 304 42, 304 162, 456 162 S 608 42, 760 42 S 912 162, 1064 162" stroke="#E3E6EE" stroke-width="16" fill="none" stroke-linecap="round"></path>
+<path class="fillpath wpath" d="M152 42 C 304 42, 304 162, 456 162 S 608 42, 760 42 S 912 162, 1064 162" stroke="url(#sg)" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="2000 2000" stroke-dashoffset="2000" style="filter: drop-shadow(0 0 6px rgba(254,44,85,.45))"></path>
+<path class="wpath" d="M152 42 C 304 42, 304 162, 456 162 S 608 42, 760 42 S 912 162, 1064 162" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3" fill="none" stroke-dasharray="10 14" style="animation: march 1s linear infinite"></path>
 <g class="headg" transform="translate(152 42)"><circle r="12" fill="#FFFFFF" stroke="#FE2C55" stroke-width="5" style="filter: drop-shadow(0 0 8px #FE2C55)"></circle><rect x="-30" y="-50" width="60" height="28" rx="14" fill="#0E1116"></rect><path d="M-6 -23 L0 -16 L6 -23 Z" fill="#0E1116"></path><text class="headtxt" x="0" y="-31" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="15" fill="#FFFFFF">0%</text></g>
 </svg>
 <ol class="snake-grid" style="list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0"><li class="snake-col" style="padding-top: 0px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; min-width: 0; padding-left: 16px; padding-right: 16px">
-<span style="position: relative; width: 104px; height: 104px; margin-top: -10px; display: block; z-index: 1">
+<span class="bwrap" style="position: relative; width: 104px; height: 104px; margin-top: -10px; display: block; z-index: 1">
 <span class="bubble"><span class="seq seq-target" aria-hidden="true"></span></span>
 <span style="position: absolute; right: -4px; top: -2px; z-index: 2; min-width: 30px; height: 30px; border-radius: 999px; background: #1463D6; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(14,17,22,.18)">01</span>
 <span class="splash" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -229,7 +229,7 @@ nav a:not(.btn):hover{color:#1463D6!important}
 <p style="font-size: 15px; line-height: 1.6; color: #4B5160; max-width: 270px">Partiamo da un’analisi completa: chi sei, a chi parli e cosa fanno i tuoi concorrenti. Da qui fissiamo obiettivi chiari e misurabili.</p>
 
 </li><li class="snake-col" style="padding-top: 120px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; min-width: 0; padding-left: 16px; padding-right: 16px">
-<span style="position: relative; width: 104px; height: 104px; margin-top: -10px; display: block; z-index: 1">
+<span class="bwrap" style="position: relative; width: 104px; height: 104px; margin-top: -10px; display: block; z-index: 1">
 <span class="bubble"><span class="seq seq-bulb" aria-hidden="true"></span></span>
 <span style="position: absolute; right: -4px; top: -2px; z-index: 2; min-width: 30px; height: 30px; border-radius: 999px; background: #FE2C55; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(14,17,22,.18)">02</span>
 <span class="splash" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -238,7 +238,7 @@ nav a:not(.btn):hover{color:#1463D6!important}
 <p style="font-size: 15px; line-height: 1.6; color: #4B5160; max-width: 270px">Trasformiamo la strategia in idee concrete: format riconoscibili, ganci che fermano lo scroll e un calendario editoriale da approvare insieme.</p>
 
 </li><li class="snake-col" style="padding-top: 0px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; min-width: 0; padding-left: 16px; padding-right: 16px">
-<span style="position: relative; width: 104px; height: 104px; margin-top: -10px; display: block; z-index: 1">
+<span class="bwrap" style="position: relative; width: 104px; height: 104px; margin-top: -10px; display: block; z-index: 1">
 <span class="bubble"><span class="seq seq-clap" aria-hidden="true"></span></span>
 <span style="position: absolute; right: -4px; top: -2px; z-index: 2; min-width: 30px; height: 30px; border-radius: 999px; background: #1463D6; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(14,17,22,.18)">03</span>
 <span class="splash" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -247,7 +247,7 @@ nav a:not(.btn):hover{color:#1463D6!important}
 <p style="font-size: 15px; line-height: 1.6; color: #4B5160; max-width: 270px">Veniamo noi da te con attrezzatura professionale. Giriamo foto e video e li montiamo pronti per ogni piattaforma, con sottotitoli e musica.</p>
 
 </li><li class="snake-col" style="padding-top: 120px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; min-width: 0; padding-left: 16px; padding-right: 16px">
-<span style="position: relative; width: 104px; height: 104px; margin-top: -10px; display: block; z-index: 1">
+<span class="bwrap" style="position: relative; width: 104px; height: 104px; margin-top: -10px; display: block; z-index: 1">
 <span class="bubble"><span class="seq seq-rocket" aria-hidden="true"></span></span>
 <span style="position: absolute; right: -4px; top: -2px; z-index: 2; min-width: 30px; height: 30px; border-radius: 999px; background: #FE2C55; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(14,17,22,.18)">04</span>
 <span class="splash" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -310,9 +310,9 @@ nav a:not(.btn):hover{color:#1463D6!important}
 </li></ul>
 </div></section>
 <section id="lavori" style="max-width: 1280px; margin: 0 auto; padding: 112px 32px 72px; display: flex; flex-direction: column; gap: 44px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px"><div style="display: flex; flex-direction: column; gap: 16px"><span style="align-self: flex-start; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #1463D6">Portfolio</span><h2 style="font-size: clamp(34px, 4.2vw, 56px); line-height: 1.04">I nostri lavori</h2></div><a href="contatti.html" class="btn btn-ghost">Vuoi un progetto così?</a></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; background: #EEF2F8; color: #4B5160; font-size: 14px; display: flex; align-items: center; justify-content: center; text-align: center">Progetto 1</div><figcaption style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px"><span style="font-weight: 600">[NOME CLIENTE]</span><span style="color: #4B5160">Video · Social</span></figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; background: #EEF2F8; color: #4B5160; font-size: 14px; display: flex; align-items: center; justify-content: center; text-align: center">Progetto 2</div><figcaption style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px"><span style="font-weight: 600">[NOME CLIENTE]</span><span style="color: #4B5160">Shooting foto</span></figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; background: #EEF2F8; color: #4B5160; font-size: 14px; display: flex; align-items: center; justify-content: center; text-align: center">Progetto 3</div><figcaption style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px"><span style="font-weight: 600">[NOME CLIENTE]</span><span style="color: #4B5160">Campagna ADV</span></figcaption></figure>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px"><div style="display: flex; flex-direction: column; gap: 16px"><span style="align-self: flex-start; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #1463D6">Portfolio</span><h2 style="font-size: clamp(34px, 4.2vw, 56px); line-height: 1.04">I nostri lavori</h2></div><div style="display: flex; gap: 10px; align-items: center"><a href="contatti.html" class="btn btn-ghost">Vuoi un progetto così?</a><button type="button" class="arrow" aria-label="Lavoro precedente" id="prevL"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button><button type="button" class="arrow" aria-label="Lavoro successivo" id="nextL"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div></div>
+<div id="lav" tabindex="0" aria-label="I nostri lavori" style="display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; min-width: 0; scrollbar-width: thin">
+<figure style="margin: 0; flex: 0 0 340px; max-width: 72vw; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; background: #EEF2F8; color: #4B5160; font-size: 14px; display: flex; align-items: center; justify-content: center; text-align: center">Progetto 1</div><figcaption style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px"><span style="font-weight: 600">[NOME CLIENTE]</span><span style="color: #4B5160">Video · Social</span></figcaption></figure><figure style="margin: 0; flex: 0 0 340px; max-width: 72vw; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; background: #EEF2F8; color: #4B5160; font-size: 14px; display: flex; align-items: center; justify-content: center; text-align: center">Progetto 2</div><figcaption style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px"><span style="font-weight: 600">[NOME CLIENTE]</span><span style="color: #4B5160">Shooting foto</span></figcaption></figure><figure style="margin: 0; flex: 0 0 340px; max-width: 72vw; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; background: #EEF2F8; color: #4B5160; font-size: 14px; display: flex; align-items: center; justify-content: center; text-align: center">Progetto 3</div><figcaption style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px"><span style="font-weight: 600">[NOME CLIENTE]</span><span style="color: #4B5160">Campagna ADV</span></figcaption></figure><figure style="margin: 0; flex: 0 0 340px; max-width: 72vw; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; background: #EEF2F8; color: #4B5160; font-size: 14px; display: flex; align-items: center; justify-content: center; text-align: center">Progetto 4</div><figcaption style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px"><span style="font-weight: 600">[NOME CLIENTE]</span><span style="color: #4B5160">Reel</span></figcaption></figure><figure style="margin: 0; flex: 0 0 340px; max-width: 72vw; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; background: #EEF2F8; color: #4B5160; font-size: 14px; display: flex; align-items: center; justify-content: center; text-align: center">Progetto 5</div><figcaption style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px"><span style="font-weight: 600">[NOME CLIENTE]</span><span style="color: #4B5160">Shooting prodotto</span></figcaption></figure>
 </div></section>
 <section id="consulenza" style="padding: 24px 32px 40px">
 <div style="max-width: 1280px; margin: 0 auto; position: relative; overflow: hidden; background: linear-gradient(120deg, #EEF4FF 0%, #FFFFFF 50%, #FFF0F4 100%); border: 1px solid #E3E6EE; border-radius: 26px; box-shadow: 0 14px 40px rgba(20,99,214,.08); padding: 36px 44px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
@@ -362,19 +362,40 @@ document.querySelectorAll('.faq-item').forEach(function (it) {
   document.getElementById('next').addEventListener('click', function () { mv(1); });
   t.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') { e.preventDefault(); mv(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); mv(1); } });
 })();
-(function () {
-  var el = document.getElementById('snake'); if (!el) return;
-  var path = el.querySelector('.fillpath'), head = el.querySelector('.headg'), txt = el.querySelector('.headtxt');
-  var bubbles = el.querySelectorAll('.bubble'), splashes = el.querySelectorAll('.splash');
-  var L = path.getTotalLength(); path.style.strokeDasharray = L + ' ' + L;
-  var marks = [0.001, 1 / 3, 2 / 3, 0.999], done = [false, false, false, false];
-  var T = 7000, still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function () { var t = document.getElementById('lav'); if (!t) return;
+  document.getElementById('prevL').addEventListener('click', function () { t.scrollBy({ left: -356, behavior: 'smooth' }); });
+  document.getElementById('nextL').addEventListener('click', function () { t.scrollBy({ left: 356, behavior: 'smooth' }); });
+})();
+(function (el) {
+  var svg = el.querySelector('.snake-svg'), path = el.querySelector('.fillpath'), head = el.querySelector('.headg'), txt = el.querySelector('.headtxt');
+  var paths = el.querySelectorAll('.wpath'), bubbles = el.querySelectorAll('.bubble'), splashes = el.querySelectorAll('.splash');
+  if (!svg || !path || !head) return;
+  var L = 1, marks = [0.001, 1 / 3, 2 / 3, 0.999];
+  function layout() {
+    var r = el.getBoundingClientRect(); if (!r.width) return;
+    var c = Array.prototype.map.call(bubbles, function (b) { var q = b.parentElement.getBoundingClientRect(); return [q.left - r.left + q.width / 2, q.top - r.top + q.height / 2]; });
+    var d = 'M' + c[0][0] + ' ' + c[0][1], segs = [0], tmp = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    for (var i = 1; i < c.length; i++) {
+      var a = c[i - 1], b = c[i], dx = (b[0] - a[0]) / 2;
+      d += Math.abs(b[0] - a[0]) < 4 ? ' L' + b[0] + ' ' + b[1] : ' C' + (a[0] + dx) + ' ' + a[1] + ', ' + (b[0] - dx) + ' ' + b[1] + ', ' + b[0] + ' ' + b[1];
+      tmp.setAttribute('d', d); svg.appendChild(tmp); segs.push(tmp.getTotalLength()); svg.removeChild(tmp);
+    }
+    svg.setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height); svg.style.height = r.height + 'px';
+    Array.prototype.forEach.call(paths, function (p) { p.setAttribute('d', d); });
+    var g = el.querySelector('#sg'); if (g) { var z = c[c.length - 1]; g.setAttribute('x1', c[0][0]); g.setAttribute('y1', c[0][1]); g.setAttribute('x2', z[0]); g.setAttribute('y2', z[1]); }
+    L = path.getTotalLength(); path.style.strokeDasharray = L + ' ' + L;
+    marks = segs.map(function (v, i) { return i === 0 ? 0.001 : Math.min(0.999, v / L); });
+  }
+  layout();
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(el); else window.addEventListener('resize', layout);
+  var done = [false, false, false, false], T = 7000, still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function pop(i) {
     var b = bubbles[i]; if (b && b.animate) b.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.35)', opacity: .6, offset: .12 }, { transform: 'scale(1.6)', opacity: 0, offset: .22 }, { transform: 'scale(.4)', opacity: 0, offset: .45 }, { transform: 'scale(1.1)', opacity: 1, offset: .8 }, { transform: 'scale(1)', opacity: 1 }], { duration: 1300, easing: 'ease-out' });
     var sp = splashes[i]; if (sp) Array.prototype.forEach.call(sp.children, function (d) { if (d.animate) d.animate([{ opacity: 0, transform: 'translate(0,0) scale(.5)' }, { opacity: 1, offset: .15 }, { opacity: 0, transform: 'translate(var(--dx),var(--dy)) scale(1)' }], { duration: 700, easing: 'ease-out' }); });
   }
   var t0 = performance.now();
   function frame(now) {
+    if (!el.isConnected) return;
     var t = still ? 5600 : (now - t0) % T;
     var p = t < 400 ? 0 : Math.min(1, (t - 400) / 5200);
     var o = t > 6400 ? Math.max(0, 1 - (t - 6400) / 500) : 1;
@@ -386,7 +407,7 @@ document.querySelectorAll('.faq-item').forEach(function (it) {
     if (!still) requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-})();
+})(document.getElementById('snake'));
 </script>
 </body>
 </html>

@@ -71,7 +71,7 @@ nav a:not(.btn):hover{color:#1463D6!important}
 .follow{background:linear-gradient(100deg,#1463D6,#7A3FD0 50%,#D41F52);position:relative;overflow:hidden}
 .toast{position:absolute;z-index:4;display:flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #E3E6EE;border-radius:16px;padding:8px 14px 8px 8px;font-size:13px;color:#0E1116;box-shadow:0 12px 30px rgba(14,17,22,.14);white-space:nowrap;animation:toast 12s ease-in-out infinite;opacity:0}
 @keyframes toast{0%{opacity:0;transform:translateY(14px) scale(.9)}3%,17%{opacity:1;transform:translateY(0) scale(1)}22%,100%{opacity:0;transform:translateY(-14px) scale(.95)}}
-@media (max-width:760px){.toast{display:none}}
+@media (max-width:760px){.toast{display:none}.phone{width:230px!important}.wink{width:52px!important;height:52px!important;margin:0 0 0 4px!important}}
 .sbubble{border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,0) 15%),radial-gradient(circle at 50% 50%,rgba(255,255,255,.78) 50%,rgba(37,244,238,.35) 66%,rgba(254,44,85,.32) 80%,rgba(20,99,214,.42) 94%,rgba(20,99,214,.2) 100%);box-shadow:inset -6px -8px 14px rgba(20,99,214,.18),inset 6px 6px 12px rgba(255,255,255,.75),0 8px 22px rgba(20,99,214,.18);backdrop-filter:blur(2px)}
 .sbubble b{font-weight:700;font-family:Inter,sans-serif}
 .rise{position:absolute;bottom:-40px;z-index:3;pointer-events:none;animation:rise 7s ease-in-out infinite}
@@ -125,7 +125,7 @@ nav a:not(.btn):hover{color:#1463D6!important}
 @media (max-width:1180px){.traveler{display:none}}
 @keyframes march{to{stroke-dashoffset:-24}}
 @keyframes nodepulse{0%,100%{box-shadow:0 0 0 0 rgba(254,44,85,0)}10%{box-shadow:0 0 0 14px rgba(254,44,85,.18)}25%{box-shadow:0 0 0 0 rgba(254,44,85,0)}}
-@media (max-width:760px){.snake-svg{display:none}.snake-grid{grid-template-columns:1fr!important}.snake-col{padding-top:0!important}}
+@media (max-width:760px){.snake-grid{grid-template-columns:1fr!important;row-gap:28px!important}.snake-col{padding-top:0!important;display:grid!important;grid-template-columns:84px 1fr;column-gap:16px;text-align:left!important;align-items:start!important;padding-left:0!important;padding-right:0!important}.snake-col>.bwrap{grid-row:span 2;width:84px!important;height:84px!important;margin-top:0!important}.snake-col .seq{width:64px;height:64px}.snake-col>h3{font-size:20px!important;margin-top:6px}}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style>
 </head>
