@@ -287,12 +287,15 @@ html.shot body{animation:shotk .35s ease-out}@keyframes shotk{0%{transform:scale
 .rg-cap{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;flex-direction:column;gap:2px;text-align:left}
 .rg-cap b{font-family:Milker,'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;font-size:16px}
 .rg-cap i{font-style:normal;font-size:12px;color:#BDBDBD}
-.rv{position:absolute;inset:0;z-index:25;background:rgba(0,0,0,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
-.rv[hidden]{display:none}
-.rv video{max-height:78vh;max-width:92vw;aspect-ratio:9/16;border-radius:16px;background:#000}
-.rv-cap{font-family:Milker,'Archivo Black',sans-serif;text-transform:uppercase;font-size:20px}
+.lb{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
+.lb[hidden]{display:none}
+.lb video{max-height:78vh;max-width:92vw;aspect-ratio:9/16;border-radius:16px;background:#000}
+.lb-cap{font-family:Milker,'Archivo Black',sans-serif;text-transform:uppercase;font-size:20px}
 body.reel-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.reel *{animation-duration:.01s!important;transition:none!important}}
+
+main video,section video,.hv video,.cf-item.active video{cursor:pointer}
+.snd-hint{position:absolute;right:10px;bottom:10px;z-index:3;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;pointer-events:none;backdrop-filter:blur(4px)}
 </style>
 <script>
 document.querySelectorAll('.chip').forEach(function (c) {
