@@ -375,8 +375,8 @@ input,textarea{background:#111111!important;color:#FFFFFF!important;border-color
 .scrolled .intro-logo{opacity:0;transform:scale(1.25);filter:blur(8px)}
 .scrolled .intro-sub,.scrolled .intro-hint{opacity:0}
 .flash{position:fixed;inset:0;background:#FFFFFF;opacity:0;pointer-events:none;z-index:200}
-.flash.go{animation:flashk .95s cubic-bezier(.1,.7,.3,1)}
-@keyframes flashk{0%{opacity:0}4%{opacity:.55}8%{opacity:.1}14%{opacity:1}34%{opacity:1}100%{opacity:0}}
+.flash.go{animation:flashk .8s cubic-bezier(.1,.7,.3,1)}
+@keyframes flashk{0%{opacity:0}4%{opacity:.4}8%{opacity:.08}14%{opacity:.78}24%{opacity:.78}100%{opacity:0}}
 .flash{background:radial-gradient(circle at 50% 35%,#FFFFFF 0%,#FFFFFF 55%,#F2F2F2 100%)!important}
 .flash.go~*{animation:none}
 html.shot body{animation:shotk .35s ease-out}@keyframes shotk{0%{transform:scale(1.015)}100%{transform:none}}
@@ -450,8 +450,18 @@ document.querySelectorAll('.faq-item').forEach(function (it) {
 })(document.getElementById('snake'));
 (function () { if (!document.querySelector('.intro')) return; var r = document.documentElement; r.classList.add('has-intro');
   var f = document.createElement('div'); f.className = 'flash'; document.body.appendChild(f);
+  var AC = window.AudioContext || window.webkitAudioContext, ctx = null, pend = 0;
+  function snd() { try { if (!AC) return; if (!ctx) ctx = new AC(); if (ctx.state !== 'running') { ctx.resume(); if (ctx.state !== 'running') return false; }
+    var t0 = ctx.currentTime, clicks = [[0, .045, 2600, .9], [.075, .06, 1500, .7]];
+    clicks.forEach(function (c) { var n = Math.floor(ctx.sampleRate * c[1]), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+      var src = ctx.createBufferSource(); src.buffer = buf; var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = c[2]; bp.Q.value = .8;
+      var g = ctx.createGain(); g.gain.value = c[3]; src.connect(bp); bp.connect(g); g.connect(ctx.destination); src.start(t0 + c[0]); });
+    return true; } catch (e) { return false; } }
+  ['touchend', 'pointerup', 'click', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () {
+    if (AC && !ctx) ctx = new AC(); if (ctx && ctx.state !== 'running') ctx.resume().then(function () { if (pend && Date.now() - pend < 900) { pend = 0; snd(); } }); }, { passive: true }); });
   var on = false; function chk() { var s = window.scrollY > 30;
-    if (s !== on) { on = s; r.classList.toggle('scrolled', s); if (s) { f.classList.remove('go'); r.classList.remove('shot'); void f.offsetWidth; f.classList.add('go'); r.classList.add('shot'); setTimeout(function () { r.classList.remove('shot'); }, 400); } } }
+    if (s !== on) { on = s; r.classList.toggle('scrolled', s); if (s) { if (snd() !== true) pend = Date.now(); f.classList.remove('go'); r.classList.remove('shot'); void f.offsetWidth; f.classList.add('go'); r.classList.add('shot'); setTimeout(function () { r.classList.remove('shot'); }, 400); } } }
   window.addEventListener('scroll', chk, { passive: true }); chk(); })();
 </script>
 </body>
