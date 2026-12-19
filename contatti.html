@@ -138,7 +138,7 @@ nav a:not(.btn):hover{color:#E6E6E6!important}
 <div class="hdr-in" style="max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="index.html" class="hdr-logo" style="display: flex; align-items: center; text-decoration: none"><img src="img/logo-shotted.png" alt="Shotted Production" style="height: 30px; width: auto; display: block"></a>
 <nav aria-label="Menu principale" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px"><a class="navhome" href="index.html" style="color: #A3A3A3; text-decoration: none; font-weight: 400; padding: 10px 0; border-bottom: 2px solid transparent">Home</a>
-<details class="menu"><summary style="color: #F5F5F5; font-weight: 600">Menu <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div class="mpanel"><a class="mitem" href="servizi.html" style="color: #A3A3A3"><span aria-hidden="true">🎬</span>Servizi</a><a class="mitem" href="index.html#lavori" style="color: #A3A3A3"><span aria-hidden="true">📸</span>I nostri lavori</a><a class="mitem" href="contatti.html" style="color: #F5F5F5"><span aria-hidden="true">✉️</span>Contatti</a></div></details>
+<details class="menu"><summary style="color: #F5F5F5; font-weight: 600">Menu <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div class="mpanel"><a class="mitem" href="servizi.html" style="color: #A3A3A3"><span aria-hidden="true">🎬</span>Servizi</a><a class="mitem" href="index.html#tutti-i-lavori" style="color: #A3A3A3"><span aria-hidden="true">📸</span>I nostri lavori</a><a class="mitem" href="contatti.html" style="color: #F5F5F5"><span aria-hidden="true">✉️</span>Contatti</a></div></details>
 </nav></div></header>
 <section style="max-width: 1280px; margin: 0 auto; padding: 80px 32px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
@@ -248,6 +248,51 @@ html.shot body{animation:shotk .35s ease-out}@keyframes shotk{0%{transform:scale
 .site-header{position:sticky!important;top:0}
 @media (max-width:760px){.site-header{position:sticky!important}.hdr-logo img{height:24px!important}.intro{min-height:52vh}}
 @media (prefers-reduced-motion:reduce){.flash{display:none}}
+
+.reel{position:fixed;inset:0;z-index:300;background:#000;overflow:hidden;color:#FFF}
+.reel[hidden]{display:none}
+.reel-x{position:absolute;top:14px;right:14px;z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid #3A3A3A;background:rgba(0,0,0,.6);color:#FFF;font-size:28px;line-height:1;cursor:pointer}
+.reel-coll{position:absolute;inset:0;transition:opacity .4s}
+.reel-coll img{position:absolute;aspect-ratio:9/16;object-fit:cover;border-radius:6px;opacity:0;filter:grayscale(.35) brightness(.55);animation:cin .6s ease-out forwards,drift 6s ease-in-out infinite alternate}
+@keyframes cin{from{opacity:0;scale:1.25}to{opacity:1;scale:1}}
+@keyframes drift{to{translate:0 -14px}}
+.reel-logo{position:absolute;left:50%;top:50%;width:min(620px,84vw);transform:translate(-50%,-50%) scale(.8);opacity:0;z-index:5;filter:drop-shadow(0 6px 30px rgba(0,0,0,.9));transition:opacity .5s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.reel.s1 .reel-logo{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.reel.s2 .reel-logo,.reel.s2 .reel-coll{opacity:0;transition:opacity .15s}
+.reel-flash{position:absolute;inset:0;background:#FFF;opacity:0;z-index:15;pointer-events:none}
+.reel.s2 .reel-flash{animation:rflash 1s cubic-bezier(.1,.7,.3,1)}
+@keyframes rflash{0%{opacity:0}5%{opacity:.5}10%{opacity:.1}16%{opacity:1}34%{opacity:1}100%{opacity:0}}
+.helix{position:absolute;inset:0;perspective:900px;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .5s}
+.reel.s3 .helix{opacity:1}
+.reel.s4 .helix{opacity:0;transition:opacity .7s}
+.spin{position:relative;width:0;height:0;transform-style:preserve-3d}
+.reel.s3 .spin{animation:spinH 3.2s cubic-bezier(.35,.1,.25,1) forwards}
+@keyframes spinH{from{transform:rotateX(-12deg) rotateY(0) translateY(260px)}to{transform:rotateX(-12deg) rotateY(-600deg) translateY(-260px)}}
+.fr{position:absolute;left:-46px;top:-82px;width:92px;height:164px;padding:9px 13px;box-sizing:border-box;background:#0C0C0C;border-radius:3px;
+ transform:rotateY(calc(var(--i) * 36deg)) translateZ(190px) translateY(calc(var(--i) * -24px + 250px));backface-visibility:visible;
+ background-image:repeating-linear-gradient(180deg,#0C0C0C 0 7px,#E8E8E8 7px 12px,#0C0C0C 12px 17px),repeating-linear-gradient(180deg,#0C0C0C 0 7px,#E8E8E8 7px 12px,#0C0C0C 12px 17px);
+ background-size:5px 100%,5px 100%;background-position:3px 0,calc(100% - 3px) 0;background-repeat:no-repeat;box-shadow:0 0 0 1px #222}
+.fr img{width:100%;height:100%;object-fit:cover;display:block;border-radius:1px}
+.rg{position:absolute;inset:0;overflow-y:auto;padding:70px 16px 40px;opacity:0;pointer-events:none;transition:opacity .5s}
+.reel.s4 .rg{opacity:1;pointer-events:auto}
+.rg-head{text-align:center;display:flex;flex-direction:column;gap:6px;margin-bottom:22px}
+.rg-head span{font-family:Milker,'Archivo Black',sans-serif;font-size:clamp(28px,6vw,48px)}
+.rg-head small{color:#8A8A8A;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.rg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1200px;margin:0 auto}
+@media (min-width:760px){.rg-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+.rg-item{all:unset;position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#111;cursor:pointer;opacity:0;transform:translateY(40px) rotateX(35deg) scale(.7)}
+.reel.s4 .rg-item{animation:rgin .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
+@keyframes rgin{to{opacity:1;transform:none}}
+.rg-item video{width:100%;height:100%;object-fit:cover;display:block}
+.rg-cap{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;flex-direction:column;gap:2px;text-align:left}
+.rg-cap b{font-family:Milker,'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;font-size:16px}
+.rg-cap i{font-style:normal;font-size:12px;color:#BDBDBD}
+.rv{position:absolute;inset:0;z-index:25;background:rgba(0,0,0,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
+.rv[hidden]{display:none}
+.rv video{max-height:78vh;max-width:92vw;aspect-ratio:9/16;border-radius:16px;background:#000}
+.rv-cap{font-family:Milker,'Archivo Black',sans-serif;text-transform:uppercase;font-size:20px}
+body.reel-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.reel *{animation-duration:.01s!important;transition:none!important}}
 </style>
 <script>
 document.querySelectorAll('.chip').forEach(function (c) {
@@ -280,6 +325,7 @@ document.querySelectorAll('.chip').forEach(function (c) {
     if (AC && !ctx) ctx = new AC(); if (ctx && ctx.state !== 'running') ctx.resume().then(function () { if (pend && Date.now() - pend < 900) { pend = 0; snd(); } }); }, { passive: true }); });
   var on = false; function chk() { var s = window.scrollY > 30;
     if (s !== on) { on = s; r.classList.toggle('scrolled', s); if (s) { if (snd() !== true) pend = Date.now(); f.classList.remove('go'); r.classList.remove('shot'); void f.offsetWidth; f.classList.add('go'); r.classList.add('shot'); setTimeout(function () { r.classList.remove('shot'); }, 400); } } }
+  window.shotSnd = function () { if (snd() !== true) pend = Date.now(); };
   window.addEventListener('scroll', chk, { passive: true }); chk(); })();
 </script>
 </body>
