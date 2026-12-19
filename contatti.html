@@ -192,6 +192,14 @@ nav a:not(.btn):hover{color:#E6E6E6!important}
 </div></footer>
 </div>
 <style>
+
+.cf{position:relative;height:calc(min(300px,62vw)*16/9);margin:36px 0 26px;touch-action:pan-y;outline:none}
+.cf-item{position:absolute;left:50%;top:0;width:min(300px,62vw);aspect-ratio:9/16;margin-left:calc(min(300px,62vw)/-2);border-radius:22px;overflow:hidden;background:#111;box-shadow:0 30px 70px rgba(0,0,0,.75);transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .7s,opacity .7s;cursor:pointer;will-change:transform}
+.cf-cap{display:flex;flex-direction:column;align-items:center;gap:4px}
+.cf-name{font-family:Milker,'Archivo Black',sans-serif!important;font-size:26px;text-transform:uppercase;color:#FFFFFF;transition:opacity .3s}
+.cf-cat{font-size:14px;color:#9A9A9A;letter-spacing:.12em;text-transform:uppercase}
+.secname{font-family:Milker,'Archivo Black',sans-serif!important;font-weight:400!important;text-transform:uppercase;font-size:34px!important;background:linear-gradient(100deg,#8E8E8E 0%,#FFFFFF 45%,#BDBDBD 60%,#8E8E8E 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:glint 3.6s ease-in-out infinite}
+#settori figure>div{border:0!important;border-radius:24px!important;box-shadow:0 24px 50px rgba(0,0,0,.6)}
 @font-face{font-family:Milker;src:url(fonts/milker.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Coolvetica;src:url(fonts/coolvetica.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Coolvetica;font-style:italic;src:url(fonts/coolvetica-it.woff2) format("woff2");font-display:swap}
